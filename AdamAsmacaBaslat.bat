@@ -133,4 +133,17 @@ exit /b 1
 :: ------------------------------------------------------------------
 :CALISTIR
 :: ------------------------------------------------------------------
+:: Kaynak dosya var ama .class eksikse otomatik derle
+if not exist "%PROJE_DIR%\AdamAsmaca.class" (
+    echo  Derleniyor...
+    set "JAVAC_EXE=%JAVA_EXE:java.exe=javac.exe%"
+    if exist "%JAVAC_EXE%" (
+        "%JAVAC_EXE%" -encoding UTF-8 -cp "%PROJE_DIR%" "%PROJE_DIR%\KelimeYoneticisi.java" "%PROJE_DIR%\SifreEkrani.java" "%PROJE_DIR%\OyunEkrani.java" "%PROJE_DIR%\AdamAsmaca.java"
+        if %ERRORLEVEL% neq 0 (
+            echo  Derleme basarisiz! Java kaynak dosyalarini kontrol edin.
+            pause
+            exit /b 1
+        )
+    )
+)
 start "" "%JAVA_EXE%" -cp "%PROJE_DIR%" AdamAsmaca
