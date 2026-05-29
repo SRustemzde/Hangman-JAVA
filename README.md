@@ -202,5 +202,5 @@ Skor = 1000 − (Geçen Süre) − (Yanlış Sayısı × 60)
 ---
 
 <p align="center">
-  Java Swing ile geliştirilmiştir &nbsp;|&nbsp; Nesne Yönelimli Programlama Dersi Projesi
+  Java Swing ile geliştirilmiştir &nbsp;|&nbsp; Programlama Dilleri 2 Dersi Projesi
 </p>
